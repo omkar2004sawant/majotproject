@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 96%;
+    --foreground: 230 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 10%;
+
+    --primary: 245 58% 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 270 60% 58%;
+
+    --secondary: 220 18% 92%;
+    --secondary-foreground: 230 25% 18%;
+
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 12% 46%;
+
+    --accent: 245 40% 95%;
+    --accent-foreground: 245 58% 45%;
+
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 60% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 36 90% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 14% 89%;
+    --input: 220 14% 89%;
+    --ring: 245 58% 52%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 230 25% 20%;
+    --sidebar-primary: 245 58% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 245 40% 96%;
+    --sidebar-accent-foreground: 245 58% 52%;
+    --sidebar-border: 220 14% 93%;
+    --sidebar-ring: 245 58% 52%;
+
+    --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+
+    --shadow-card: 0 1px 3px 0 hsl(230 25% 11% / 0.03), 0 1px 2px -1px hsl(230 25% 11% / 0.02);
+    --shadow-elevated: 0 8px 24px -4px hsl(245 58% 52% / 0.08), 0 4px 8px -4px hsl(230 25% 11% / 0.04);
+    --shadow-hover: 0 16px 40px -8px hsl(245 58% 52% / 0.14), 0 6px 12px -6px hsl(230 25% 11% / 0.05);
+    --shadow-glow: 0 0 48px hsl(245 58% 52% / 0.18);
+
+    --gradient-primary: linear-gradient(135deg, hsl(245, 58%, 52%), hsl(270, 60%, 58%));
+    --gradient-hero: linear-gradient(145deg, hsl(230, 30%, 8%), hsl(245, 45%, 16%), hsl(270, 40%, 20%));
+  }
+
+  .dark {
+    --background: 230 25% 6%;
+    --foreground: 220 20% 96%;
+
+    --card: 230 22% 10%;
+    --card-foreground: 220 20% 96%;
+
+    --popover: 230 22% 10%;
+    --popover-foreground: 220 20% 96%;
+
+    --primary: 245 65% 63%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 270 65% 68%;
+
+    --secondary: 230 20% 16%;
+    --secondary-foreground: 220 20% 90%;
+
+    --muted: 230 20% 14%;
+    --muted-foreground: 220 12% 55%;
+
+    --accent: 245 35% 18%;
+    --accent-foreground: 245 65% 72%;
+
+    --destructive: 0 60% 35%;
+    --destructive-foreground: 220 40% 98%;
+
+    --border: 230 20% 18%;
+    --input: 230 20% 18%;
+    --ring: 245 65% 63%;
+
+    --sidebar-background: 230 22% 8%;
+    --sidebar-foreground: 220 20% 90%;
+    --sidebar-primary: 245 65% 63%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 245 35% 16%;
+    --sidebar-accent-foreground: 245 65% 72%;
+    --sidebar-border: 230 20% 16%;
+    --sidebar-ring: 245 65% 63%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+    box-shadow: var(--shadow-card);
+  }
+  .card-hover:hover {
+    box-shadow: var(--shadow-hover);
+    @apply -translate-y-0.5;
+  }
+
+  .badge-skill {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium bg-accent text-accent-foreground transition-all duration-200;
+  }
+  .badge-skill:hover {
+    @apply bg-primary/10 text-primary scale-105;
+  }
+
+  .match-score-high {
+    @apply text-[hsl(var(--success))];
+  }
+  .match-score-medium {
+    @apply text-[hsl(var(--warning))];
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-bg {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl bg-card/80 border border-border/50;
+  }
+
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+
+  .story-link * {
+    @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--accent)) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
